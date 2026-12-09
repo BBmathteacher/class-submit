@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "app": "Class Submit",
+  "repository": "BBmathteacher/class-submit",
+  "version": "1.0β.6.5.6",
+  "stage": "開発中",
+  "publicUrl": "https://bbmathteacher.github.io/class-submit/",
+  "updatedAt": "2026-12-09T14:30:00+09:00",
+  "features": [
+    {
+      "id": "assignments",
+      "title": "課題の作成・設定・公開（番号付きカード、範囲入力、一括配点）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-01〜08 のコミット群。自動テスト・検証記録なし。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "submission",
+      "title": "生徒の写真提出（圧縮、最大3枚の分割・切り抜き）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-01〜08 のコミット群。自動テスト・検証記録なし。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "grading",
+      "title": "採点（未採点フィルタ、20件ずつ、一括保存、写真の遅延読込）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-08〜09 のコミット群。自動テスト・検証記録なし。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "return",
+      "title": "返却と評価（SABC 評価スタンプ、採点不能の扱い）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-01〜08 のコミット群。自動テスト・検証記録なし。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "roster",
+      "title": "名簿管理・名簿の修復と解放（トランザクション）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-09「Add transactional roster repair and release」。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "assignment-delete",
+      "title": "関連データを確認してからの課題削除（一括バッチ）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-01 のコミット。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "capacity",
+      "title": "答案画像の容量ダッシュボード（推定）と管理者のリソース画面（手入力）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-01・2026-12-09 のコミット。値は推定・手入力で実測ではない。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "ocr-candidates",
+      "title": "問題番号候補のローカル OCR（実験的・手動確認つき）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-02 のコミット。実験的機能。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "trial",
+      "title": "体験グループと匿名生徒の入室",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "PR #1（2026-12-08）「pending rules validation」。ルールの検証記録がないため公開済みにしない"
+    },
+    {
+      "id": "google-student",
+      "title": "生徒の Google ログイン",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "2026-12-08「Temporarily suspend Google student access」で一時停止中"
+    },
+    {
+      "id": "admin-mode",
+      "title": "管理者モード",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-09 のコミット。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "rules-check",
+      "title": "体験モード（匿名）のルール検証",
+      "status": "未着手",
+      "priority": "高"
+    },
+    {
+      "id": "google-resume",
+      "title": "生徒 Google ログインの再開判断",
+      "status": "未着手",
+      "priority": "中"
+    },
+    {
+      "id": "tests",
+      "title": "提出・採点・返却の自動テスト追加",
+      "status": "未着手",
+      "priority": "中"
+    }
+  ],
+  "bugs": [],
+  "tests": {
+    "lastRunAt": null,
+    "passed": null,
+    "failed": null,
+    "skipped": null,
+    "source": "リポジトリに自動テストなし"
+  },
+  "deploy": {
+    "status": "success",
+    "at": "2026-12-09T02:57:43Z",
+    "url": "https://bbmathteacher.github.io/class-submit/",
+    "source": "GitHub Pages run 48217087354"
+  },
+  "dependencies": [
+    {
+      "app": "BB Education",
+      "status": "implemented",
+      "kind": "ポータルからのリンク（2026-12-09 確認）"
+    },
+    {
+      "app": "BB Education",
+      "status": "planned",
+      "kind": "共通ログイン・共通名簿・生徒カルテ"
+    }
+  ],
+  "resources": {
+    "firebaseProject": "class-submit2",
+    "notes": "容量・読み書き回数は Dev Core の Resource Monitor で管理。未取得の値は null"
+  },
+  "handover": "HANDOVER.md"
+}
