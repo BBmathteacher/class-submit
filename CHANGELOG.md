@@ -1,5 +1,9 @@
 # CHANGELOG — Class Submit
 
+## Unreleased — 読み取りの増加を抑える（2026-12-24）
+- 締切から30日を過ぎた課題は、生徒の画面では「過去の課題」にまとめ、開いた時だけ状況を読む。教員の画面では「提出状況を集計」を押した時だけ読む。
+- 生徒の課題一覧を、1件ずつ順番ではなく同時に読むようにして表示を速くした。
+
 ## Unreleased
 - 共通開発管理ファイル（devcore.json・AGENTS.md・CLAUDE.md・HANDOVER.md・ROADMAP.md・CHANGELOG.md）を追加
 

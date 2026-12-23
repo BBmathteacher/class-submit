@@ -5,7 +5,7 @@
   "version": "1.0β.6.5.6",
   "stage": "開発中",
   "publicUrl": "https://bbmathteacher.github.io/class-submit/",
-  "updatedAt": "2026-12-09T14:30:00+09:00",
+  "updatedAt": "2026-12-24T08:30:00+09:00",
   "features": [
     {
       "id": "assignments",
@@ -94,6 +94,14 @@
       "verified": false,
       "released": true,
       "evidence": "2026-12-09 のコミット。GitHub Pages「pages build and deployment」成功（run 48217087354, 2026-12-09, 3a6cbfb）"
+    },
+    {
+      "id": "read-growth",
+      "title": "課題が増えても読み取りが増えない",
+      "implemented": true,
+      "verified": true,
+      "released": false,
+      "evidence": "合成データでの試験（2026-12-24、tests/ または手元）。本番では未確認"
     }
   ],
   "tasks": [
