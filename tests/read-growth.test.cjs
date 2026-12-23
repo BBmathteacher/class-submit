@@ -3,7 +3,7 @@
 const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
 const TASKS = 40, PUPILS = 40, HOME = path.join(__dirname, '../index.html'), DAY = 864e5;
 const mock = `
-const S=window.__db=window.__db||new Map(),R=window.__reads={docs:0,max:0};const subs=new Set();
+const S=window.__db=window.__db||new Map(),R=window.__reads={docs:0,max:0,asked:new Set()};const subs=new Set();
 const clone=v=>v===undefined?v:JSON.parse(JSON.stringify(v));
 const snapDoc=p=>({id:p.split('/').pop(),ref:{path:p,id:p.split('/').pop()},exists:()=>S.has(p),data:()=>clone(S.get(p))});
 const inCol=c=>[...S.keys()].filter(k=>k.startsWith(c+'/')&&k.split('/').length===c.split('/').length+1).sort();
@@ -19,7 +19,7 @@ export const getFirestore=()=>({}),doc=(b,...p)=>{const x=[b.path||b.col||'',...
 export const query=(c,...cs)=>({col:c.col,cs}),where=(...w)=>({w}),orderBy=(...o)=>({o}),limit=l=>({l}),startAfter=a=>({a});
 class TS{constructor(m){this.m=m}static fromMillis(m){return new TS(m)}valueOf(){return this.m}}
 export{TS as Timestamp};export const Bytes={},serverTimestamp=()=>Date.now();
-export const getDoc=async r=>{bill(1);return snapDoc(r.path)},getDocs=async q=>{const s=run(q);bill(s.size);return s};
+export const getDoc=async r=>{R.asked.add('get '+r.path);bill(1);return snapDoc(r.path)},getDocs=async q=>{R.asked.add('list '+q.col+((q.cs||[]).some(c=>c.w)?' '+JSON.stringify(q.cs.map(c=>c.w?.slice(0,2))):''));const s=run(q);bill(s.size);return s};
 export const getDocFromServer=getDoc,getDocsFromServer=getDocs;
 export const setDoc=async(r,v,o)=>{S.set(r.path,{...(o?.merge?S.get(r.path):{}),...clone(v)});later()},updateDoc=async(r,v)=>{S.set(r.path,{...S.get(r.path),...clone(v)});later()},deleteDoc=async r=>{S.delete(r.path);later()};
 export const writeBatch=()=>{const a=[];return{set:(...x)=>a.push(()=>setDoc(...x)),update:(...x)=>a.push(()=>updateDoc(...x)),delete:(...x)=>a.push(()=>deleteDoc(...x)),commit:async()=>{for(const f of a)await f()}}};
@@ -63,6 +63,8 @@ function year() {
   if (process.argv[2]) {
     const c = {}, o = await open(process.argv[2], pupil); c['生徒：課題一覧'] = await o.count(async () => { await enter(o); await o.page.waitForTimeout(1500); }); assert.deepEqual(await states(o), all, 'the same states as before');
     const u = await open(process.argv[2], teacher); await u.page.locator('.modecard', {hasText: '教員はこちら'}).click(); await u.page.waitForTimeout(400); c['教員：集団を開く'] = await u.count(async () => { await enter(u); await u.page.waitForTimeout(1500); }); console.log('以前', JSON.stringify(c));
+    // the rules see nothing new: every request was already made by the version before, by the same person
+    const asked = x => x.page.evaluate(() => [...__reads.asked]); for (const [now, was, who] of [[s, o, '生徒'], [t, u, '教員']]) { const old = new Set(await asked(was)), mine = await asked(now); assert.ok(mine.length > 40); assert.deepEqual(mine.filter(a => !old.has(a)), []); console.log(who, mine.length, '種類の要求はすべて以前の版と同じ'); }
   }
   console.log('今回', JSON.stringify(cost)); console.log('PASS'); await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
